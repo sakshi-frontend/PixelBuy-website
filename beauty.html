@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NexaKart — Electronics</title>
+  <link rel="stylesheet" href="./beauty.css">
+</head>
+<body>
+<!-- Header -->
+<header class="navbar">
+  <div class="logo">
+    <h1 class="neon-title">NexaKart</h1>
+
+    
+  </div>
+
+  <div class="search">
+    <input type="text" placeholder="Search for product">
+    <button>Search</button>
+  </div>
+
+  <div class="container">
+    <a href="./index.html">Home</a>
+    <a href="./product.html">Products</a>
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Contact</a>
+  </div>
+
+  <div class="icons">
+    <span>❤️ Wishlist </span>
+    <span>🛒 <a href="./cart.html"></a>Cart </span>
+    <span>👤 <a href="./login.html"></a>Login</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h2>"Fashion is my therapy."</h2>
+    <p>Elegance is when the inside is as beautiful as the outside</p>
+  </div>
+</section>
+
+<!-- FILTERS & SORT -->
+<section class="controls">
+  <div class="filters">
+    <label>
+      Category
+      <select id="categoryFilter">
+        <option value="all">All</option>
+        <option value="Kurta">Kurta</option>
+        <option value="Party Wear">Party Wear</option>
+        <option value="Sadi">Sadi</option>
+        <option value="Kurti">Kurti</option>
+        <option value="T-shirt">T-Shirt</option>
+        <option value="Shirt">Shirt</option>
+      </select>
+    </label>
+
+    <label>
+      Brand
+      <select id="brandFilter">
+        <option value="all">All</option>
+      </select>
+    </label>
+
+    <label>
+      Price
+      <select id="priceFilter">
+        <option value="all">All</option>
+        <option value="0-5000">Under ₹5,000</option>
+        <option value="5000-15000">₹5,000 - ₹15,000</option>
+        <option value="15000-50000">₹15,000 - ₹50,000</option>
+        <option value="50000-9999999">Above ₹50,000</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="sort">
+    <label>
+      Sort
+      <select id="sortSelect">
+        <option value="default">Featured</option>
+        <option value="low">Price: Low → High</option>
+        <option value="high">Price: High → Low</option>
+        <option value="rating">Rating</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<!-- PRODUCTS GRID -->
+<main>
+  <section class="products-wrap">
+    <div id="productsGrid" class="products-grid"></div>
+  </section>
+</main>
+
+<!-- BANNER -->
+<section class="banner">
+  <div>Deal of the Day • Extra discounts on selected electronics — limited stock!</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>About NexaKart</h3>
+      <p>Your trusted e-commerce marketplace for all lifestyle products.</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Group of Company</h3>
+      <a href="#">NexaKart Global</a>
+      <a href="#">NexaKart Tech</a>
+      <a href="#">NexaKart Fashion</a>
+      <a href="#">NexaKart Logistics</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Help & Support</h3>
+      <a href="#">Customer Support</a>
+      <a href="#">Track Order</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Payment Issues</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Policies</h3>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Refund Policy</a>
+      <a href="#">Shipping Policy</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+      <p>📍 Pune, Maharashtra, India</p>
+      <p>📞 +91 9876543210</p>
+      <p>✉ support@nexakart.com</p>
+
+      <div class="social-icons">
+        <span>📘</span>
+        <span>📸</span>
+        <span>🐦</span>
+        <span>▶️</span>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="footer-bottom">© 2025 NexaKart. All Rights Reserved.</p>
+</footer>
+
+
+<script src="./beauty.js"></script>
+</body>
+</html>

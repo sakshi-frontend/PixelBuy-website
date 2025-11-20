@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelBuy</title>
+  <link rel="stylesheet" href="wish.css"> 
+  
+</head>
+<body>
+<!-- Header -->
+<header class="navbar">
+  <div class="logo">
+    <h1 class="neon-title">NexaKart</h1>
+
+    
+  </div>
+
+  <div class="search">
+    <input type="text" placeholder="Search for product">
+    <button>Search</button>
+  </div>
+
+  <div class="container">
+    <a href="./index.html" class="active ">Home</a>
+    <a href="./product.html">Products</a>
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Contact</a>
+  </div>
+
+  <div class="icons">
+    
+   <!-- Cart -->
+     <span class="wishlist-icon" onclick="window.location.href='wishlist.html'">
+    ❤️ Wishlist 
+</span>
+
+    <span class="cart-icon" onclick="window.location.href='cart.html'">
+      🛒 Cart 
+    </span>
+    <span>👤 <a href="./login.html">Login</a></span>
+  </div>
+</header>
+<!-- Category Nav -->
+<!-- Category Nav -->
+<div class="Category-nav">
+  <a href="./electronic .html">Electronic</a>
+  <a href="./Fashion.html">Fashion</a>
+  <a href="./home decoration.html">Home Decoration</a>
+  <a href="./beauty.html">Beauty</a>
+  <a href="./Sports.html">Sports</a>
+  <a href="./food.html">Food</a>
+  <a href="./baby.html">Baby</a>
+  <a href="automotive.html">Automotive</a>
+  <a href="books.html">Books</a>
+  <a href="pets.html">Pets</a>
+</div>
+
+<!-- Carousel -->
+<div class="carousel">
+  <div class="slides">
+
+    <div class="slide active">
+      <img src="./image/fashion_image.png" />
+    </div>
+
+    <div class="slide">
+      <img src="./image/beauty _image.png" />
+    </div>
+
+    <div class="slide">
+      <img src="./image/home _image.png" />
+    </div>
+
+    <div class="slide">
+      <img src="./image/camera_ image.png" />
+    </div>
+
+  </div>
+
+  <span class="prev" onclick="prevSlide()">❮</span>
+  <span class="next" onclick="nextSlide()">❯</span>
+
+  <div class="dots">
+    <span class="dot active" onclick="goToSlide(0)"></span>
+    <span class="dot" onclick="goToSlide(1)"></span>
+    <span class="dot" onclick="goToSlide(2)"></span>
+    <span class="dot" onclick="goToSlide(3)"></span>
+  </div>
+</div>
+<!-- ===== PRODUCT SECTIONS ===== -->
+
+<!-- FASHION -->
+<section id="fashion" class="product-section">
+    <h2>Fashion</h2>
+    <div class="product-container">
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/3e/84/a2/3e84a29c39ca086ea1d564384d9efe3e.jpg" alt="">
+            <h3>Stylish Jacket</h3>
+            <p>₹ 468</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/9d/8c/e5/9d8ce5dd5fbebdd87d0c3e4aa8f0d143.jpg" alt="">
+            <h3>Cotton T-Shirt</h3>
+            <p></p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/92/b1/ea/92b1ea5049802e4683ec776ca3ff7ea5.jpg" alt="">
+            <h3>Blue Jeans</h3>
+            <p>$39.99</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/a1/e7/cc/a1e7cc994ca0ca25b44df95497d2228d.jpg" alt="">
+            <h3>Running Shoes</h3>
+            <p>$59.99</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/d6/94/c6/d694c6555457aeed382e5ab4cad81b56.jpg" alt="">
+            <h3>Women's Dress</h3>
+            <p>$45.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+    </div>
+</section>
+
+<!-- BEAUTY -->
+<section id="beauty" class="product-section">
+    <h2>Beauty</h2>
+    <div class="product-container">
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/1b/c9/d7/1bc9d7707d760a31c5c24b27fce990ea.jpg" alt="">
+            <h3>Makeup Kit</h3>
+            <p>$35.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/39/1e/eb/391eebb2eeb049f0859727a1e872ea06.jpg" alt="">
+            <h3>Red Lipstick</h3>
+            <p>$14.99</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/45/92/f2/4592f2dd0fb72740081ea74f55f35856.jpg" alt="">
+            <h3>Skin Care Cream</h3>
+            <p>$22.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/1f/b6/1f/1fb61fd7fac6452c99b0065b8c6c54bc.jpg" alt="">
+            <h3>Perfume</h3>
+            <p>$49.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/7f/85/92/7f8592213fa437113fd9143e5cb1432d.jpg" alt="">
+            <h3>Beauty Serum</h3>
+            <p>$29.99</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+    </div>
+</section>
+
+<!-- HOME DECOR -->
+<section id="home" class="product-section">
+    <h2>Home Decoration</h2>
+    <div class="product-container">
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/78/df/1d/78df1d17eff5a49b7ad45212480ef282.jpg" alt="">
+            <h3>Table Lamp</h3>
+            <p>$25.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/c0/e9/09/c0e909b834ed6d2573e29ed641314df8.jpg" alt="">
+            <h3>Soft Cushion</h3>
+            <p>$15.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/7d/30/0d/7d300d6c7f75e37ca48b31304aef83fb.jpg" alt="">
+            <h3>Wall Painting</h3>
+            <p>$34.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/3a/2a/9d/3a2a9dc12f8f2a9454bac3beea235f01.jpg" alt="">
+            <h3>Wooden Chair</h3>
+            <p>$45.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/6d/46/2d/6d462d194e91b2048ef55ad653fe479a.jpg" alt="">
+            <h3>Indoor Plant</h3>
+            <p>$19.99</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+    </div>
+</section>
+
+<!-- SPORTS -->
+<section id="sports" class="product-section">
+    <h2>Sports</h2>
+    <div class="product-container">
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/61/16/ec/6116ecb70adcb3082e33a447c908bc89.jpg" alt="">
+            <h3>Football</h3>
+            <p>$18.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/08/57/00/0857007bb6fa5249a547c007e5802b00.jpg" alt="">
+            <h3>Cricket Bat</h3>
+            <p>$59.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/c0/11/66/c01166da0f069e03cb41b0e683409e15.jpg" alt="">
+            <h3>Dumbbells</h3>
+            <p>$25.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/6b/d9/26/6bd926253c3018b24dbb77012035ca36.jpg" alt="">
+            <h3>Tennis Racket</h3>
+            <p>$55.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/0e/55/69/0e55697e3dee530d9dd3c3cb2b447930.jpg" alt="">
+            <h3>Yoga Mat</h3>
+            <p>$20.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+    </div>
+</section>
+
+<!-- BABY -->
+<section id="baby" class="product-section">
+    <h2>Baby Products</h2>
+    <div class="product-container">
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/96/7e/92/967e92057d73590b7d6555a4fa1dbc70.jpg" alt="">
+            <h3>Soft Toy</h3>
+            <p>$12.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/ec/c2/ad/ecc2adff228352586578f2d9d23ce66f.jpg" alt="">
+            <h3>Baby Lotion</h3>
+            <p>$10.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/f2/13/c1/f213c11b79d4d8b71fee1bd126c22b40.jpg" alt="">
+            <h3>Baby Clothes</h3>
+            <p>$19.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/736x/ae/f7/98/aef798fefb71cc5f20684b1730c72c17.jpg" alt="">
+            <h3>Milk Bottle</h3>
+            <p>$8.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://i.pinimg.com/1200x/20/ca/33/20ca33bbf87ee4cb44fbd8dc1fe060f4.jpg" alt="">
+            <h3>Baby Shoes</h3>
+            <p>$14.00</p>
+              <button class="buy-btn">Buy Now</button>
+            <button class="cart-btn">Add to Cart</button>
+              <button class="wishlist-btn"><span class="heart">♡</span></button>
+        </div>
+    </div>
+</section>
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>About NexaKart</h3>
+      <p>Your trusted e-commerce marketplace for all lifestyle products.</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Group of Company</h3>
+      <a href="#">NexaKart Global</a>
+      <a href="#">NexaKart Tech</a>
+      <a href="#">NexaKart Fashion</a>
+      <a href="#">NexaKart Logistics</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Help & Support</h3>
+      <a href="#">Customer Support</a>
+      <a href="#">Track Order</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Payment Issues</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Policies</h3>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Refund Policy</a>
+      <a href="#">Shipping Policy</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+      <p>📍 Pune, Maharashtra, India</p>
+      <p>📞 +91 9876543210</p>
+      <p>✉ support@nexakart.com</p>
+
+      <div class="social-icons">
+        <span>📘</span>
+        <span>📸</span>
+        <span>🐦</span>
+        <span>▶️</span>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="footer-bottom">© 2025 NexaKart. All Rights Reserved.</p>
+</footer>
+
+ <script src="./Script.js"></script>
+</body>
+</html>
