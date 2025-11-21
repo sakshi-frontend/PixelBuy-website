@@ -8,25 +8,25 @@
 // -----------------------------
 const products = [
   // Baby Clothes
-  { id: 101, name: "Baby Cotton Onesie (0-6M)", category: "Baby Clothes", brand: "LittlePeach", price: 399, rating: 4.5, image: "https://i.pinimg.com/736x/7a/45/52/7a4552c6b5a0b2f5a2d5b63e9c9e7f14.jpg" },
-  { id: 102, name: "Baby Romper (6-12M)", category: "Baby Clothes", brand: "TinyTogs", price: 549, rating: 4.6, image: "https://i.pinimg.com/736x/9f/4b/53/9f4b53fb8d3b2e68f3f9b474b1d9a3b6.jpg" },
-  { id: 103, name: "Baby Sweater Knit (12-24M)", category: "Baby Clothes", brand: "CuddleCare", price: 799, rating: 4.4, image: "https://i.pinimg.com/736x/8a/2c/28/8a2c28b9fc6d023d1b3d479c12e8f1c0.jpg" },
+  { id: 101, name: "Baby Cotton Onesie (0-6M)", category: "Baby Clothes", brand: "LittlePeach", price: 399, rating: 4.5, image: "https://i.pinimg.com/1200x/48/53/13/485313a5dd959b287db72d5a9af473b7.jpg" },
+  { id: 102, name: "Baby Romper (6-12M)", category: "Baby Clothes", brand: "TinyTogs", price: 549, rating: 4.6, image: "https://i.pinimg.com/1200x/76/8f/a7/768fa701fd96ef08779e52abea3f6dbf.jpg" },
+  { id: 103, name: "Baby Sweater Knit (12-24M)", category: "Baby Clothes", brand: "CuddleCare", price: 799, rating: 4.4, image: "https://i.pinimg.com/1200x/37/71/09/377109c74d05e6aacb2df1940790fb80.jpg" },
 
   // Baby Footwear
-  { id: 104, name: "Soft Baby Booties (0-6M)", category: "Baby Footwear", brand: "TinyToes", price: 299, rating: 4.3, image: "https://i.pinimg.com/736x/2b/1e/cc/2b1ecc6d2f61b5c1a3c9a8b6fe5e2d40.jpg" },
-  { id: 105, name: "First Walker Shoes", category: "Baby Footwear", brand: "FirstSteps", price: 999, rating: 4.5, image: "https://i.pinimg.com/736x/ee/7b/1a/ee7b1a6d9b6a2c7d13b5e5a76b72e1f0.jpg" },
+  { id: 104, name: "Soft Baby Booties (0-6M)", category: "Baby Footwear", brand: "TinyToes", price: 299, rating: 4.3, image: "https://i.pinimg.com/1200x/45/fa/4a/45fa4aa710e7a168e8d746052f51b52a.jpg" },
+  { id: 105, name: "First Walker Shoes", category: "Baby Footwear", brand: "FirstSteps", price: 999, rating: 4.5, image: "https://i.pinimg.com/1200x/72/49/f2/7249f22818e7d4059bffbcfd140a072e.jpg" },
 
   // Baby Toys
-  { id: 106, name: "Soft Rattle Set", category: "Baby Toys", brand: "PlayMates", price: 199, rating: 4.2, image: "https://i.pinimg.com/736x/3c/9b/48/3c9b48d4d3d6f18a2b2a1f2e21b7c5a3.jpg" },
-  { id: 107, name: "Activity Gym Play Mat", category: "Baby Toys", brand: "LittlePlay", price: 1299, rating: 4.6, image: "https://i.pinimg.com/736x/6f/02/66/6f0266baf6b3d9f9a7dd4ec0c6a8b7ad.jpg" },
-  { id: 108, name: "Stacking Cups Toy", category: "Baby Toys", brand: "SmartKids", price: 249, rating: 4.4, image: "https://i.pinimg.com/736x/57/6a/71/576a71b992a7f8b0e4f0d2a9dd9e5c8b.jpg" },
+  { id: 106, name: "Soft Rattle Set", category: "Baby Toys", brand: "PlayMates", price: 199, rating: 4.2, image: "https://i.pinimg.com/1200x/4c/93/c9/4c93c9d541e1148a3a214e5fe181210a.jpg" },
+  { id: 107, name: "Activity Gym Play Mat", category: "Baby Toys", brand: "LittlePlay", price: 1299, rating: 4.6, image: "https://i.pinimg.com/1200x/e5/68/32/e568322c593238da746d71ff5bb840a3.jpg" },
+  { id: 108, name: "Stacking Cups Toy", category: "Baby Toys", brand: "SmartKids", price: 249, rating: 4.4, image: "https://i.pinimg.com/1200x/2a/f8/00/2af800cdf3536b2d5ca418d18fa8f8ce.jpg" },
 
   // Baby Diapers
-  { id: 109, name: "SuperDry Baby Diapers - M (40 pcs)", category: "Diapers", brand: "BabyDry", price: 499, rating: 4.3, image: "https://i.pinimg.com/736x/4e/6b/01/4e6b0166b3f1e8c7f6a1b3d3d2a7c095.jpg" },
-  { id: 110, name: "UltraComfort Diapers - L (36 pcs)", category: "Diapers", brand: "SoftNJoy", price: 649, rating: 4.5, image: "https://i.pinimg.com/736x/1d/2a/8e/1d2a8e3b6a7f7b8c6d1a2e4b1f8d3c2d.jpg" },
+  { id: 109, name: "SuperDry Baby Diapers - M (40 pcs)", category: "Diapers", brand: "BabyDry", price: 499, rating: 4.3, image: "https://i.pinimg.com/1200x/b9/d2/45/b9d245e6eea13b977f9c4268be4e5d76.jpg" },
+  { id: 110, name: "UltraComfort Diapers - L (36 pcs)", category: "Diapers", brand: "SoftNJoy", price: 649, rating: 4.5, image: "https://i.pinimg.com/736x/7e/de/30/7ede302677ca9d2883276640e191b464.jpg" },
 
   // Baby Wipes
-  { id: 111, name: "Gentle Baby Wipes (80)", category: "Wipes", brand: "PureWipe", price: 129, rating: 4.4, image: "https://i.pinimg.com/1200x/16/c3/8e/16c38e63210d00d45f0235cc473a8e03.jpg" },
+  { id: 111, name: "Gentle Baby Wipes (80)", category: "Wipes", brand: "PureWipe", price: 129, rating: 4.4, image:"https://i.pinimg.com/1200x/16/c3/8e/16c38e63210d00d45f0235cc473a8e03.jpg" },
   { id: 112, name: "Aloe Vera Wipes (72)", category: "Wipes", brand: "GreenCare", price: 149, rating: 4.2, image: "https://i.pinimg.com/1200x/92/97/9f/92979f06e4d28ae6490941dea62e4404.jpg" },
 
   // Baby Food & Formula
@@ -52,206 +52,140 @@ const products = [
 
 // -----------------------------
 // STATE (localStorage-backed)
-// -----------------------------
-let cart = JSON.parse(localStorage.getItem('nexakart_cart') || '[]');
-let wish = JSON.parse(localStorage.getItem('nexakart_wish') || '[]');
+// localStorage state
+let cart = JSON.parse(localStorage.getItem('sk_cart') || '[]');
+let wish = JSON.parse(localStorage.getItem('sk_wish') || '[]');
 
-// -----------------------------
-// DOM refs (graceful: may not exist in all HTML variants)
-// -----------------------------
+// DOM refs
 const productsGrid = document.getElementById('productsGrid');
 const categoryFilter = document.getElementById('categoryFilter');
 const brandFilter = document.getElementById('brandFilter');
 const priceFilter = document.getElementById('priceFilter');
 const sortSelect = document.getElementById('sortSelect');
-const searchInput = document.getElementById('search'); // optional search input
+const searchInput = document.getElementById('searchInput');
+const searchBtn = document.getElementById('searchBtn');
+const cartBtn = document.getElementById('cartBtn');
+const wishBtn = document.getElementById('wishBtn');
 const cartCountEl = document.getElementById('cartCount');
 const wishCountEl = document.getElementById('wishCount');
 
-// -----------------------------
-// UTILITIES
-// -----------------------------
-function escapeHtml(s){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
-function saveState(){ localStorage.setItem('nexakart_cart', JSON.stringify(cart)); localStorage.setItem('nexakart_wish', JSON.stringify(wish)); updateCounts(); }
-
-// -----------------------------
-// Populate filters dynamically (overwrites existing options)
-// -----------------------------
-function populateFilters(){
-  // categories
-  if(categoryFilter){
-    const cats = Array.from(new Set(products.map(p=>p.category))).sort();
-    categoryFilter.innerHTML = '<option value="all">All</option>' + cats.map(c=>`<option value="${c}">${c}</option>`).join('');
-  }
-  // brands
-  if(brandFilter){
-    const brands = Array.from(new Set(products.map(p=>p.brand))).sort();
-    brandFilter.innerHTML = '<option value="all">All</option>' + brands.map(b=>`<option value="${b}">${b}</option>`).join('');
-  }
-  // priceFilter: keep existing if present; otherwise create sensible ranges
-  if(priceFilter){
-    // detect if current options look default; if so, build ranges suitable for baby products
-    const existing = Array.from(priceFilter.options).map(o=>o.value);
-    if(existing.length <= 1){
-      priceFilter.innerHTML = `
-        <option value="all">All</option>
-        <option value="0-199">Under ₹200</option>
-        <option value="200-499">₹200 - ₹499</option>
-        <option value="500-999">₹500 - ₹999</option>
-        <option value="1000-999999">₹1000+</option>
-      `;
-    }
-  }
+// populate brands
+function populateBrands(){
+  const brands = Array.from(new Set(products.map(p=>p.brand))).filter(Boolean).sort();
+  brandFilter.innerHTML = '<option value="all">All</option>' + brands.map(b=>`<option value="${b}">${b}</option>`).join('');
 }
 
-// -----------------------------
-// Render product grid
-// -----------------------------
+// render products
 function renderProducts(list){
-  if(!productsGrid) return;
-  if(!list || !list.length){
-    productsGrid.innerHTML = '<div class="no-results" style="padding:20px;color:#777">No products found.</div>';
+  if(!list.length){
+    productsGrid.innerHTML = '<div class="product-card"><h4 style="padding:20px;color:var(--muted)">No products found</h4></div>';
     return;
   }
-
-  productsGrid.innerHTML = list.map(p => `
+  productsGrid.innerHTML = list.map(p=>`
     <div class="product-card" data-id="${p.id}">
-      <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" style="width:100%;height:160px;object-fit:cover;border-radius:8px;">
-      <h4 style="margin:10px 0 4px">${escapeHtml(p.name)}</h4>
-      <div style="font-size:13px;color:#666">${escapeHtml(p.brand)}</div>
-      <div class="price" style="margin:8px 0;font-weight:700">₹${p.price}</div>
-      <div style="color:#ff9f1c;margin-bottom:8px">⭐ ${p.rating}</div>
-      <div class="buttons" style="display:flex;gap:8px;">
-        <button class="btn-buy" data-id="${p.id}" style="flex:1;padding:8px;border-radius:6px;border:none;background:#2a0845;color:#fff;cursor:pointer">Buy Now</button>
-        <button class="btn-cart" data-id="${p.id}" style="padding:8px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer">Add</button>
-        <button class="btn-wish" data-id="${p.id}" style="padding:8px;border-radius:6px;border:1px solid #eee;background:#fff;cursor:pointer">♡</button>
+      <img src="${p.image}" alt="${escapeHtml(p.name)}">
+      <h4>${escapeHtml(p.name)}</h4>
+      <p>${escapeHtml(p.brand)}</p>
+      <p class="price">₹${p.price}</p>
+      <div class="buttons">
+        <button class="btn-buy" data-id="${p.id}">⚡Buy Now</button>
+        <button class="btn-cart" data-id="${p.id}">🛒Add to Cart</button>
+        <button class="btn-wish" data-id="${p.id}">❤️ Wishlist</button>
       </div>
     </div>
   `).join('');
 }
 
-// -----------------------------
-// Filters + sorting + search
-// -----------------------------
+// escape helper
+function escapeHtml(s){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+// apply filters + search + sort
 function applyFilters(){
   let out = products.slice();
+  const cat = categoryFilter.value;
+  const br = brandFilter.value;
+  const pr = priceFilter.value;
+  const q = (searchInput && searchInput.value || '').trim().toLowerCase();
 
-  // category
-  if(categoryFilter && categoryFilter.value && categoryFilter.value !== 'all'){
-    out = out.filter(p => p.category === categoryFilter.value);
+  if(cat !== 'all') out = out.filter(p=>p.category === cat);
+  if(br !== 'all') out = out.filter(p=>p.brand === br);
+  if(pr !== 'all'){
+    const [min,max] = pr.split('-').map(Number);
+    out = out.filter(p=>p.price >= min && p.price <= max);
   }
-
-  // brand
-  if(brandFilter && brandFilter.value && brandFilter.value !== 'all'){
-    out = out.filter(p => p.brand === brandFilter.value);
-  }
-
-  // price
-  if(priceFilter && priceFilter.value && priceFilter.value !== 'all'){
-    const val = priceFilter.value;
-    // value form: "min-max"
-    const parts = val.split('-').map(x => Number(x));
-    const min = parts[0] || 0;
-    const max = parts[1] || Infinity;
-    out = out.filter(p => p.price >= min && p.price <= max);
-  }
-
-  // search (if input exists)
-  if(searchInput && searchInput.value && searchInput.value.trim()){
-    const q = searchInput.value.trim().toLowerCase();
-    out = out.filter(p => (
-      p.name.toLowerCase().includes(q) ||
-      (p.brand && p.brand.toLowerCase().includes(q)) ||
-      (p.category && p.category.toLowerCase().includes(q))
-    ));
-  }
+  if(q.length) out = out.filter(p=> p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || (p.category||'').toLowerCase().includes(q));
 
   // sort
-  if(sortSelect && sortSelect.value){
-    const s = sortSelect.value;
-    if(s === 'low') out.sort((a,b) => a.price - b.price);
-    else if(s === 'high') out.sort((a,b) => b.price - a.price);
-    else if(s === 'rating') out.sort((a,b) => b.rating - a.rating);
-    // default: keep original order
-  }
+  const s = sortSelect.value;
+  if(s === 'low') out.sort((a,b)=>a.price-b.price);
+  if(s === 'high') out.sort((a,b)=>b.price-a.price);
+  if(s === 'rating') out.sort((a,b)=>b.rating-b.rating);
 
   renderProducts(out);
 }
 
-// -----------------------------
-// Cart & Wishlist functions
-// -----------------------------
-function addToCartById(id){
-  const p = products.find(x => x.id === id);
-  if(!p) return;
-  const found = cart.find(x => x.id === id);
-  if(found) found.qty = (found.qty || 1) + 1;
-  else cart.push({...p, qty:1});
-  saveState();
-  alert(`${p.name} added to cart`);
-}
-
-function addToWishById(id){
-  const p = products.find(x => x.id === id);
-  if(!p) return;
-  if(!wish.find(x => x.id === id)) wish.push({...p});
-  saveState();
-  alert(`${p.name} added to wishlist`);
-}
-
-// -----------------------------
-// Update counts shown in header (if elements exist)
-// -----------------------------
-function updateCounts(){
-  if(cartCountEl) cartCountEl.textContent = cart.reduce((s,i)=> s + (i.qty||1), 0);
-  if(wishCountEl) wishCountEl.textContent = wish.length;
-}
-
-// -----------------------------
-// Event delegation for product buttons
-// -----------------------------
-document.addEventListener('click', (ev) => {
-  const buy = ev.target.closest && ev.target.closest('.btn-buy');
-  const cartBtn = ev.target.closest && ev.target.closest('.btn-cart');
-  const wishBtn = ev.target.closest && ev.target.closest('.btn-wish');
+// cart / wishlist logic (delegated)
+document.addEventListener('click', (e)=>{
+  const buy = e.target.closest('.btn-buy');
+  const cartBtnEl = e.target.closest('.btn-cart');
+  const wishBtnEl = e.target.closest('.btn-wish');
 
   if(buy){
     const id = Number(buy.dataset.id);
     const p = products.find(x=>x.id===id);
-    if(p) {
-      // demo: open simple alert purchase modal
-      alert(`Buy now\n${p.name}\nPrice: ₹${p.price}\n\n(This is a demo — no checkout implemented.)`);
-    }
+    if(p) alert(`Buy now: ${p.name}\nPrice: ₹${p.price}\n\n(Demo — no checkout)`);
   }
 
-  if(cartBtn){
-    const id = Number(cartBtn.dataset.id);
-    addToCartById(id);
+  if(cartBtnEl){
+    const id = Number(cartBtnEl.dataset.id);
+    const p = products.find(x=>x.id===id);
+    if(!p) return;
+    const found = cart.find(x=>x.id===id);
+    if(found) found.qty = (found.qty||1)+1;
+    else cart.push({...p, qty:1});
+    localStorage.setItem('sk_cart', JSON.stringify(cart));
+    updateCounts();
+    alert(`${p.name} added to cart`);
   }
 
-  if(wishBtn){
-    const id = Number(wishBtn.dataset.id);
-    addToWishById(id);
+  if(wishBtnEl){
+    const id = Number(wishBtnEl.dataset.id);
+    const p = products.find(x=>x.id===id);
+    if(!p) return;
+    if(!wish.find(x=>x.id===id)) wish.push(p);
+    localStorage.setItem('sk_wish', JSON.stringify(wish));
+    updateCounts();
+    alert(`${p.name} added to wishlist`);
   }
 });
 
-// -----------------------------
-// Attach change listeners for filters
-// -----------------------------
-if(categoryFilter) categoryFilter.addEventListener('change', applyFilters);
-if(brandFilter) brandFilter.addEventListener('change', applyFilters);
-if(priceFilter) priceFilter.addEventListener('change', applyFilters);
-if(sortSelect) sortSelect.addEventListener('change', applyFilters);
-if(searchInput) searchInput.addEventListener('keyup', (e) => { if(e.key === 'Enter') applyFilters(); });
+// header buttons
+cartBtn && cartBtn.addEventListener('click', ()=>{
+  if(!cart.length) return alert('Cart empty');
+  const text = cart.map(i=>`${i.name} — ₹${i.price} × ${i.qty}`).join('\n');
+  alert('Cart:\n' + text);
+});
+wishBtn && wishBtn.addEventListener('click', ()=>{
+  if(!wish.length) return alert('Wishlist empty');
+  const text = wish.map(i=>`${i.name} — ₹${i.price}`).join('\n');
+  alert('Wishlist:\n' + text);
+});
 
-// -----------------------------
-// Initialize
-// -----------------------------
-function init(){
-  populateFilters();
-  applyFilters(); // will render all products initially
-  updateCounts();
+// update counts
+function updateCounts(){
+  cartCountEl.textContent = cart.reduce((s,i)=>s+(i.qty||1),0);
+  wishCountEl.textContent = wish.length;
 }
 
-// run
-init();
+// attach listeners
+categoryFilter.addEventListener('change', applyFilters);
+brandFilter.addEventListener('change', applyFilters);
+priceFilter.addEventListener('change', applyFilters);
+sortSelect.addEventListener('change', applyFilters);
+searchBtn && searchBtn.addEventListener('click', applyFilters);
+searchInput && searchInput.addEventListener('keyup', (e)=>{ if(e.key==='Enter') applyFilters(); });
+
+// init
+populateBrands();
+renderProducts(products);
+updateCounts();

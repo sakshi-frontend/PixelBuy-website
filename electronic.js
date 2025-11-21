@@ -30,98 +30,83 @@ let products = [
   {id:17, name:"Logitech Wireless Mouse", category:"Accessories", brand:"Logitech", price:1999, rating:4.2, image:"https://i.pinimg.com/736x/1d/33/b5/1d33b50787f4732bbc39d259ac79f4ca.jpg"},
   {id:18, name:"Anker Power Bank 20000mAh", category:"Accessories", brand:"Anker", price:2999, rating:4.3, image:"https://i.pinimg.com/736x/75/e7/0f/75e70f0e81fbe2d4ca26372b7ba2622d.jpg"},
   {id:19, name:"Sandisk 128GB USB", category:"Accessories", brand:"SanDisk", price:1299, rating:4.0, image:"https://i.pinimg.com/1200x/49/40/16/4940163a94b45c743aabb0ef32b92ed7.jpg"},
-  {id:20, name:"JBL Bluetooth Speaker", category:"Accessories", brand:"JBL", price:3499, rating:4.5, image:"https://i.pinimg.com/736x/60/66/a1/6066a17704b1c6b377efe32206e21f91.jpg"}
+  {id:20, name:"JBL Bluetooth Speaker", category:"Accessories", brand:"JBL", price:3499, rating:4.5, image:"https://i.pinimg.com/736x/60/66/a1/6066a17704b1c6b377efe32206e21f91.jpg"},
+  {id:21, name:"Sliver Buletooth", category:"Accessories", brand:"Logitech", price:1999, rating:4.2, image:"https://i.pinimg.com/736x/fd/6d/1b/fd6d1baaea705c5afcfe1566dfa84421.jpg"},
+  {id:22, name:"boAt Smartwatche", category:"Accessories", brand:"Anker", price:2999, rating:4.3, image:"https://i.pinimg.com/736x/03/33/dd/0333dd89c21afbb5ef4cb1e41bece514.jpg"},
+  {id:23, name:"Sandisk 128GB USB", category:"Accessories", brand:"SanDisk", price:1299, rating:4.0, image:"https://i.pinimg.com/1200x/49/40/16/4940163a94b45c743aabb0ef32b92ed7.jpg"},
+  {id:24, name:"JBL Bluetooth Speaker", category:"Accessories", brand:"JBL", price:3499, rating:4.5, image:"https://i.pinimg.com/736x/60/66/a1/6066a17704b1c6b377efe32206e21f91.jpg"}
 ];
 
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
-let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
 
-// DOM Elements
-const productsGrid = document.getElementById("productsGrid");
+// FILTER / SORT ELEMENTS
+const grid = document.getElementById("productsGrid");
 const categoryFilter = document.getElementById("categoryFilter");
 const brandFilter = document.getElementById("brandFilter");
 const priceFilter = document.getElementById("priceFilter");
 const sortSelect = document.getElementById("sortSelect");
-const cartCount = document.getElementById("cartCount");
 
-// Populate brands dynamically
+// GET BRANDS
 function populateBrands() {
-  let brands = ["All"];
-  products.forEach(p => {
-    if (!brands.includes(p.brand)) brands.push(p.brand);
+  let brands = [...new Set(products.map(p => p.brand))];
+  brandFilter.innerHTML = `<option value="all">All</option>`;
+  brands.forEach(b => brandFilter.innerHTML += `<option value="${b}">${b}</option>`);
+}
+
+// DISPLAY PRODUCT CARDS (WITH 3 BUTTONS)
+function displayProducts(list) {
+  grid.innerHTML = "";
+
+  list.forEach(p => {
+    grid.innerHTML += `
+      <div class="product-card">
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p class="brand">${p.brand}</p>
+        <p class="price">₹${p.price}</p>
+        <p class="rating">⭐ ${p.rating}</p>
+
+        <div class="btns">
+          <button class="cart-btn">🛒 Add to Cart</button>
+          <button class="wish-btn">❤️ Wishlist</button>
+          <button class="buy-btn">⚡ Buy Now</button>
+        </div>
+      </div>`;
   });
-  brandFilter.innerHTML = brands.map(b => `<option value="${b}">${b}</option>`).join("");
 }
 
-// Render products
-function renderProducts(list) {
-  productsGrid.innerHTML = list.map(p => `
-    <div class="product-card">
-      <img src="${p.image}" alt="${p.name}">
-      <h4>${p.name}</h4>
-      <p>₹ ${p.price}</p>
-      <button class="btn-wishlist" onclick="addWishlist(${p.id})">❤️ Wishlist</button>
-      <button class="btn-cart" onclick="addCart(${p.id})">🛒 Buy Now</button>
-    </div>
-  `).join("");
-}
+// FILTER + SORT FUNCTION
+function applyFilterSort() {
+  let list = [...products];
 
-// Add to Cart
-function addCart(id){
-  const product = products.find(p=>p.id===id);
-  let existing = cart.find(p=>p.id===id);
-  if(existing){
-    existing.qty += 1;
-  }else{
-    cart.push({...product, qty:1});
-  }
-  localStorage.setItem("cart", JSON.stringify(cart));
-  updateCartCount();
-}
+  // category filter
+  if (categoryFilter.value !== "all")
+    list = list.filter(p => p.category === categoryFilter.value);
 
-// Add to Wishlist
-function addWishlist(id){
-  const product = products.find(p=>p.id===id);
-  if(!wishlist.find(p=>p.id===id)) wishlist.push(product);
-  localStorage.setItem("wishlist", JSON.stringify(wishlist));
-  alert(product.name + " added to wishlist!");
-}
+  // brand filter
+  if (brandFilter.value !== "all")
+    list = list.filter(p => p.brand === brandFilter.value);
 
-// Update cart count
-function updateCartCount(){
-  cartCount.innerText = cart.reduce((acc,p)=>acc+p.qty,0);
-}
-
-// Filter products
-function filterProducts(){
-  let filtered = [...products];
-  const cat = categoryFilter.value;
-  const brand = brandFilter.value;
-  const price = priceFilter.value;
-
-  if(cat!=="all") filtered = filtered.filter(p=>p.category===cat);
-  if(brand!=="All") filtered = filtered.filter(p=>p.brand===brand);
-  if(price!=="all"){
-    let [min,max] = price.split("-").map(Number);
-    filtered = filtered.filter(p=>p.price>=min && p.price<=max);
+  // price filter
+  const val = priceFilter.value;
+  if (val !== "all") {
+    const [min, max] = val.split("-").map(Number);
+    list = list.filter(p => p.price >= min && p.price <= max);
   }
 
-  // Sort
-  const sortVal = sortSelect.value;
-  if(sortVal==="low") filtered.sort((a,b)=>a.price-b.price);
-  else if(sortVal==="high") filtered.sort((a,b)=>b.price-a.price);
-  else if(sortVal==="rating") filtered.sort((a,b)=>b.rating-b.rating);
+  // sort
+  if (sortSelect.value === "low") list.sort((a,b)=>a.price-b.price);
+  if (sortSelect.value === "high") list.sort((a,b)=>b.price-a.price);
+  if (sortSelect.value === "rating") list.sort((a,b)=>b.rating-a.rating);
 
-  renderProducts(filtered);
+  displayProducts(list);
 }
 
-// Event listeners
-categoryFilter.addEventListener("change", filterProducts);
-brandFilter.addEventListener("change", filterProducts);
-priceFilter.addEventListener("change", filterProducts);
-sortSelect.addEventListener("change", filterProducts);
+// EVENT LISTENERS
+categoryFilter.onchange = applyFilterSort;
+brandFilter.onchange = applyFilterSort;
+priceFilter.onchange = applyFilterSort;
+sortSelect.onchange = applyFilterSort;
 
-// Init
+// INIT
 populateBrands();
-renderProducts(products);
-updateCartCount();
+applyFilterSort();

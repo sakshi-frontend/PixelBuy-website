@@ -5,12 +5,12 @@
   font-family: Arial, sans-serif;
 }
 
-/* Header */
+/* HEADER */
 header {
   width: 100%;
-  background: linear-gradient(to right, #2a0845, #6441A5);
+  background: linear-gradient(135deg, #2a0845, #6441A5, #8a4de8);
   color: #fff;
-  padding: 12px 20px;
+  padding: 14px 25px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -18,47 +18,54 @@ header {
   top: 0;
   left: 0;
   z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 }
 
 .logo {
-  font-size: 20px;
-  font-weight: bold;
+  font-size: 22px;
+  font-weight: 700;
 }
 
 .neon-title {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 900;
-  color: #b37bff;
+  letter-spacing: 1px;
+  color: #d6b8ff;
 }
 
-/* Search Bar */
+/* SEARCH */
 .search {
-  width: 35%;
+  width: 34%;
   display: flex;
-  margin-left: 50px;
+  margin-left: 45px;
 }
 
 .search input {
   width: 100%;
-  padding: 8px;
-  border-radius: 4px 0 0 4px;
+  padding: 8px 12px;
+  border-radius: 6px 0 0 6px;
   border: none;
   outline: none;
+  background: #f6f3ff;
 }
 
 .search button {
-  padding: 8px 12px;
-  background-color: #ffeb3b;
-  border-radius: 0 4px 4px 0;
+  padding: 8px 14px;
+  background: #ffeb3b;
+  border-radius: 0 6px 6px 0;
   border: none;
   cursor: pointer;
-  margin-left: 10px;
+  transition: 0.3s;
 }
 
-/* Navbar Links */
+.search button:hover {
+  background: #ffe500;
+}
+
+/* NAV LINKS */
 .container {
   display: flex;
-  gap: 20px;
+  gap: 24px;
   font-size: 16px;
 }
 
@@ -74,28 +81,23 @@ header {
 
 .container a.active {
   color: #ffeb3b;
-  font-weight: bold;
+  font-weight: 700;
   border-bottom: 2px solid #ffeb3b;
+  padding-bottom: 3px;
 }
 
-/* Icons */
+/* ICONS */
 .icons span {
-  margin-left: 15px;
+  margin-left: 16px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 18px;
+  margin-right: 26px;
+  transition: 0.3s;
 }
 
 .icons span:hover {
   color: #ffeb3b;
-}
-
-.icons a {
-  color: #fff;
-  text-decoration: none;
-}
-
-.icons a:hover {
-  color: #ffeb3b;
+  transform: scale(1.1);
 }
 
 /* HERO */
@@ -171,6 +173,8 @@ header {
 .product-card button {
   margin: 5px;
   padding: 6px 12px;
+   background: #6441A5;
+   color: #fff;
   border: none;
   border-radius: 5px;
   cursor: pointer;

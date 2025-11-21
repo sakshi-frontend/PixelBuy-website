@@ -30,98 +30,82 @@ let products = [
   {id:17, name:"Magenta Pattu Pavadai Dress", category:"Accessories", brand:"Handmade Narayanpet Cotton", price:1999, rating:4.2, image:"https://i.pinimg.com/1200x/46/48/b6/4648b6e8048e2ed726d15eb73bc9d174.jpg"},
   {id:18, name:"Green Kura Pajama", category:"Kurta", brand:"Kids Ethnic Wear", price:2999, rating:4.3, image:"https://i.pinimg.com/736x/47/a1/60/47a160f8d7465b15c671200b7d737087.jpg"},
   {id:19, name:"Party Wear Lehenga Choli", category:"lehenga Choli", brand:"Seasons Chennai", price:1299, rating:4.0, image:"https://i.pinimg.com/1200x/c7/58/37/c75837d8a3476515bd04d06b5f0e63a6.jpg"},
-  {id:20, name:"Dhoti Kurta", category:"kurta", brand:"Utsav Fashion", price:3499, rating:4.5, image:"https://i.pinimg.com/1200x/57/78/21/5778214652c27635dfa1b9c1be7aa1ce.jpg"}
+  {id:20, name:"Dhoti Kurta", category:"kurta", brand:"Utsav Fashion", price:3499, rating:4.5, image:"https://i.pinimg.com/1200x/57/78/21/5778214652c27635dfa1b9c1be7aa1ce.jpg"},
+  {id:15, name:"Sleeve Top & Fit Pants", category:"party Wear", brand:"Shein", price:39999, rating:4.7, image:"https://i.pinimg.com/1200x/25/6e/0c/256e0c33413fa927e7786b7f5b240f96.jpg"},
+  {id:16, name:"Sequin Party Dress", category:"party Wear", brand:"Shein", price:24999, rating:4.5, image:"https://i.pinimg.com/1200x/18/51/8b/18518babaf2477780dafe603053c612c.jpg"},
+  {id:11, name:"Maharashtrian Sadi", category:"Sadi", brand:"Weeding Bridge", price:65000, rating:4.3, image:"https://i.pinimg.com/736x/af/2d/99/af2d99fcfaeb366e41dec510c9530236.jpg", size:"L XL\"", Color: "Royal Blue"},
+  {id:12, name:"Anarkali Dress", category:"Dress", brand:"Shanaya", price:75000, rating:4.5, image:"https://i.pinimg.com/1200x/6f/86/fb/6f86fbdd2ac17aaeb75cee0f035b353f.jpg", size:"S,M,XL,L,XXL\"", Color: "White"},
 ];
 
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
-let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
-
-// DOM Elements
-const productsGrid = document.getElementById("productsGrid");
+// FILTER / SORT ELEMENTS
+const grid = document.getElementById("productsGrid");
 const categoryFilter = document.getElementById("categoryFilter");
 const brandFilter = document.getElementById("brandFilter");
 const priceFilter = document.getElementById("priceFilter");
 const sortSelect = document.getElementById("sortSelect");
-const cartCount = document.getElementById("cartCount");
 
-// Populate brands dynamically
+// GET BRANDS
 function populateBrands() {
-  let brands = ["All"];
-  products.forEach(p => {
-    if (!brands.includes(p.brand)) brands.push(p.brand);
+  let brands = [...new Set(products.map(p => p.brand))];
+  brandFilter.innerHTML = `<option value="all">All</option>`;
+  brands.forEach(b => brandFilter.innerHTML += `<option value="${b}">${b}</option>`);
+}
+
+// DISPLAY PRODUCT CARDS (WITH 3 BUTTONS)
+function displayProducts(list) {
+  grid.innerHTML = "";
+
+  list.forEach(p => {
+    grid.innerHTML += `
+      <div class="product-card">
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p class="brand">${p.brand}</p>
+        <p class="price">₹${p.price}</p>
+        <p class="rating">⭐ ${p.rating}</p>
+
+        <div class="btns">
+          <button class="cart-btn">🛒 Add to Cart</button>
+          <button class="wish-btn">❤️ Wishlist</button>
+          <button class="buy-btn">⚡ Buy Now</button>
+        </div>
+      </div>`;
   });
-  brandFilter.innerHTML = brands.map(b => `<option value="${b}">${b}</option>`).join("");
 }
 
-// Render products
-function renderProducts(list) {
-  productsGrid.innerHTML = list.map(p => `
-    <div class="product-card">
-      <img src="${p.image}" alt="${p.name}">
-      <h4>${p.name}</h4>
-      <p>₹ ${p.price}</p>
-      <button class="btn-wishlist" onclick="addWishlist(${p.id})">❤️ Wishlist</button>
-      <button class="btn-cart" onclick="addCart(${p.id})">🛒 Buy Now</button>
-    </div>
-  `).join("");
-}
+// FILTER + SORT FUNCTION
+function applyFilterSort() {
+  let list = [...products];
 
-// Add to Cart
-function addCart(id){
-  const product = products.find(p=>p.id===id);
-  let existing = cart.find(p=>p.id===id);
-  if(existing){
-    existing.qty += 1;
-  }else{
-    cart.push({...product, qty:1});
-  }
-  localStorage.setItem("cart", JSON.stringify(cart));
-  updateCartCount();
-}
+  // category filter
+  if (categoryFilter.value !== "all")
+    list = list.filter(p => p.category === categoryFilter.value);
 
-// Add to Wishlist
-function addWishlist(id){
-  const product = products.find(p=>p.id===id);
-  if(!wishlist.find(p=>p.id===id)) wishlist.push(product);
-  localStorage.setItem("wishlist", JSON.stringify(wishlist));
-  alert(product.name + " added to wishlist!");
-}
+  // brand filter
+  if (brandFilter.value !== "all")
+    list = list.filter(p => p.brand === brandFilter.value);
 
-// Update cart count
-function updateCartCount(){
-  cartCount.innerText = cart.reduce((acc,p)=>acc+p.qty,0);
-}
-
-// Filter products
-function filterProducts(){
-  let filtered = [...products];
-  const cat = categoryFilter.value;
-  const brand = brandFilter.value;
-  const price = priceFilter.value;
-
-  if(cat!=="all") filtered = filtered.filter(p=>p.category===cat);
-  if(brand!=="All") filtered = filtered.filter(p=>p.brand===brand);
-  if(price!=="all"){
-    let [min,max] = price.split("-").map(Number);
-    filtered = filtered.filter(p=>p.price>=min && p.price<=max);
+  // price filter
+  const val = priceFilter.value;
+  if (val !== "all") {
+    const [min, max] = val.split("-").map(Number);
+    list = list.filter(p => p.price >= min && p.price <= max);
   }
 
-  // Sort
-  const sortVal = sortSelect.value;
-  if(sortVal==="low") filtered.sort((a,b)=>a.price-b.price);
-  else if(sortVal==="high") filtered.sort((a,b)=>b.price-a.price);
-  else if(sortVal==="rating") filtered.sort((a,b)=>b.rating-b.rating);
+  // sort
+  if (sortSelect.value === "low") list.sort((a,b)=>a.price-b.price);
+  if (sortSelect.value === "high") list.sort((a,b)=>b.price-a.price);
+  if (sortSelect.value === "rating") list.sort((a,b)=>b.rating-a.rating);
 
-  renderProducts(filtered);
+  displayProducts(list);
 }
 
-// Event listeners
-categoryFilter.addEventListener("change", filterProducts);
-brandFilter.addEventListener("change", filterProducts);
-priceFilter.addEventListener("change", filterProducts);
-sortSelect.addEventListener("change", filterProducts);
+// EVENT LISTENERS
+categoryFilter.onchange = applyFilterSort;
+brandFilter.onchange = applyFilterSort;
+priceFilter.onchange = applyFilterSort;
+sortSelect.onchange = applyFilterSort;
 
-// Init
+// INIT
 populateBrands();
-renderProducts(products);
-updateCartCount();
+applyFilterSort();

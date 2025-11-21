@@ -83,10 +83,9 @@ function renderProducts(list){
       <h4>${escapeHtml(p.name)}</h4>
       <p>${escapeHtml(p.brand)}</p>
       <p class="price">₹${p.price}</p>
-      <p style="color:var(--muted)">⭐ ${p.rating}</p>
       <div class="buttons">
-        <button class="btn-buy" data-id="${p.id}">Buy Now</button>
-        <button class="btn-cart" data-id="${p.id}">Add to Cart</button>
+        <button class="btn-buy" data-id="${p.id}">⚡Buy Now</button>
+        <button class="btn-cart" data-id="${p.id}">🛒Add to Cart</button>
         <button class="btn-wish" data-id="${p.id}">❤️ Wishlist</button>
       </div>
     </div>

@@ -34,97 +34,75 @@ const products = [
   { id: 23, name: "Plix Glowing Skin Gummies", category: "Wellness", brand: "Plix", price: 799, rating: 4.6, image: "https://i.pinimg.com/1200x/98/a1/0e/98a10eb229ce6e65f636fea04333844c.jpg" },
   { id: 23, name: "Phlips hair dryer", category: "Haircare", brand: "Plix", price: 799, rating: 4.6, image: "https://i.pinimg.com/1200x/b3/87/25/b38725c04e469da6495b42d57b6964b3.jpg" },
 ];
-
-
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
-let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
-
-// DOM Elements
-const productsGrid = document.getElementById("productsGrid");
+// FILTER / SORT ELEMENTS
+const grid = document.getElementById("productsGrid");
 const categoryFilter = document.getElementById("categoryFilter");
 const brandFilter = document.getElementById("brandFilter");
 const priceFilter = document.getElementById("priceFilter");
 const sortSelect = document.getElementById("sortSelect");
-const cartCount = document.getElementById("cartCount");
 
-// Populate brands dynamically
+// GET BRANDS
 function populateBrands() {
-  let brands = ["All"];
-  products.forEach(p => {
-    if (!brands.includes(p.brand)) brands.push(p.brand);
+  let brands = [...new Set(products.map(p => p.brand))];
+  brandFilter.innerHTML = `<option value="all">All</option>`;
+  brands.forEach(b => brandFilter.innerHTML += `<option value="${b}">${b}</option>`);
+}
+
+// DISPLAY PRODUCT CARDS (WITH 3 BUTTONS)
+function displayProducts(list) {
+  grid.innerHTML = "";
+
+  list.forEach(p => {
+    grid.innerHTML += `
+      <div class="product-card">
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p class="brand">${p.brand}</p>
+        <p class="price">₹${p.price}</p>
+        <p class="rating">⭐ ${p.rating}</p>
+
+        <div class="btns">
+          <button class="cart-btn">🛒 Add to Cart</button>
+          <button class="wish-btn">❤️ Wishlist</button>
+          <button class="buy-btn">⚡ Buy Now</button>
+        </div>
+      </div>`;
   });
-  brandFilter.innerHTML = brands.map(b => `<option value="${b}">${b}</option>`).join("");
 }
 
-// Render products
-function renderProducts(list) {
-  productsGrid.innerHTML = list.map(p => `
-    <div class="product-card">
-      <img src="${p.image}" alt="${p.name}">
-      <h4>${p.name}</h4>
-      <p>₹ ${p.price}</p>
-      <button class="btn-wishlist" onclick="addWishlist(${p.id})">❤️ Wishlist</button>
-      <button class="btn-cart" onclick="addCart(${p.id})">🛒 Buy Now</button>
-    </div>
-  `).join("");
-}
+// FILTER + SORT FUNCTION
+function applyFilterSort() {
+  let list = [...products];
 
-// Add to Cart
-function addCart(id){
-  const product = products.find(p=>p.id===id);
-  let existing = cart.find(p=>p.id===id);
-  if(existing){
-    existing.qty += 1;
-  }else{
-    cart.push({...product, qty:1});
-  }
-  localStorage.setItem("cart", JSON.stringify(cart));
-  updateCartCount();
-}
+  // category filter
+  if (categoryFilter.value !== "all")
+    list = list.filter(p => p.category === categoryFilter.value);
 
-// Add to Wishlist
-function addWishlist(id){
-  const product = products.find(p=>p.id===id);
-  if(!wishlist.find(p=>p.id===id)) wishlist.push(product);
-  localStorage.setItem("wishlist", JSON.stringify(wishlist));
-  alert(product.name + " added to wishlist!");
-}
+  // brand filter
+  if (brandFilter.value !== "all")
+    list = list.filter(p => p.brand === brandFilter.value);
 
-// Update cart count
-function updateCartCount(){
-  cartCount.innerText = cart.reduce((acc,p)=>acc+p.qty,0);
-}
-
-// Filter products
-function filterProducts(){
-  let filtered = [...products];
-  const cat = categoryFilter.value;
-  const brand = brandFilter.value;
-  const price = priceFilter.value;
-
-  if(cat!=="all") filtered = filtered.filter(p=>p.category===cat);
-  if(brand!=="All") filtered = filtered.filter(p=>p.brand===brand);
-  if(price!=="all"){
-    let [min,max] = price.split("-").map(Number);
-    filtered = filtered.filter(p=>p.price>=min && p.price<=max);
+  // price filter
+  const val = priceFilter.value;
+  if (val !== "all") {
+    const [min, max] = val.split("-").map(Number);
+    list = list.filter(p => p.price >= min && p.price <= max);
   }
 
-  // Sort
-  const sortVal = sortSelect.value;
-  if(sortVal==="low") filtered.sort((a,b)=>a.price-b.price);
-  else if(sortVal==="high") filtered.sort((a,b)=>b.price-a.price);
-  else if(sortVal==="rating") filtered.sort((a,b)=>b.rating-b.rating);
+  // sort
+  if (sortSelect.value === "low") list.sort((a,b)=>a.price-b.price);
+  if (sortSelect.value === "high") list.sort((a,b)=>b.price-a.price);
+  if (sortSelect.value === "rating") list.sort((a,b)=>b.rating-a.rating);
 
-  renderProducts(filtered);
+  displayProducts(list);
 }
 
-// Event listeners
-categoryFilter.addEventListener("change", filterProducts);
-brandFilter.addEventListener("change", filterProducts);
-priceFilter.addEventListener("change", filterProducts);
-sortSelect.addEventListener("change", filterProducts);
+// EVENT LISTENERS
+categoryFilter.onchange = applyFilterSort;
+brandFilter.onchange = applyFilterSort;
+priceFilter.onchange = applyFilterSort;
+sortSelect.onchange = applyFilterSort;
 
-// Init
+// INIT
 populateBrands();
-renderProducts(products);
-updateCartCount();
+applyFilterSort();

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NexaKart — Electronics</title>
+  <link rel="stylesheet" href="./book.css">
+</head>
+<body>
+<!-- Header -->
+<header class="navbar">
+  <div class="logo">
+    <h1 class="neon-title">NexaKart</h1>
+
+    
+  </div>
+
+  <div class="search">
+    <input type="text" placeholder="Search for product">
+    <button>Search</button>
+  </div>
+
+  <div class="container">
+    <a href="./index.html">Home</a>
+    <a href="./product.html">Products</a>
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Contact</a>
+  </div>
+
+  <div class="icons">
+    <span>❤️ Wishlist </span>
+    <span>🛒 <a href="./cart.html"></a>Cart </span>
+    <span>👤 <a href="./login.html"></a>Login</span>
+  </div>
+</header>
+
+<!-- HERO -->
+ <section class="hero">
+    <h2>Books — Stories, Novels & Comics</h2>
+    <p class="sub">Kids • Picture Books • Novels • YA • Fantasy • Mystery • Comics</p>
+  </section>
+
+<!-- FILTERS & SORT -->
+<section class="controls">
+  <div class="filters">
+    <label>
+      Category
+       <select id="categoryFilter">
+         <option>All</option>
+      <option>Snacks</option>
+      <option>Beverages</option>
+      <option>Dairy</option>
+      <option>Fruits</option>
+      <option>Vegetables</option>
+      <option>Bakery</option>
+      <option>Frozen</option>
+      <option>Instant</option>
+      </select>
+
+    <label>
+      Brand
+      <select id="brandFilter">
+        <option value="all">All</option>
+         <option>All</option>
+      <option>Lays</option>
+      <option>Kurkure</option>
+      <option>Bingo</option>
+      <option>Coca Cola</option>
+      <option>Pepsi</option>
+      <option>Frooti</option>
+      <option>Amul</option>
+      <option>Mother Dairy</option>
+      <option>Fresh Farm</option>
+      <option>Green Fresh</option>
+      <option>Britannia</option>
+      <option>Fresh Bakers</option>
+      <option>McCain</option>
+      <option>Safal</option>
+      <option>Maggi</option>
+      <option>Yippee</option>
+      </select>
+    </label>
+
+    <label>
+      Price
+       Price
+      <select id="priceFilter">
+         <option value="All">All</option>
+      <option value="low">Under ₹50</option>
+      <option value="mid">₹51 - ₹100</option>
+      <option value="high">Above ₹100</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="sort">
+    <label>
+      Sort
+      <select id="sortSelect">
+        <option value="default">Featured</option>
+        <option value="low">Price: Low → High</option>
+        <option value="high">Price: High → Low</option>
+        <option value="rating">Rating</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<!-- PRODUCTS GRID -->
+<main>
+  <section class="products-wrap">
+    <div id="productsGrid" class="products-grid"></div>
+  </section>
+</main>
+
+<!-- BANNER -->
+<section class="banner">
+  <div>Deal of the Day • Extra discounts on selected electronics — limited stock!</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>About NexaKart</h3>
+      <p>Your trusted e-commerce marketplace for all lifestyle products.</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Group of Company</h3>
+      <a href="#">NexaKart Global</a>
+      <a href="#">NexaKart Tech</a>
+      <a href="#">NexaKart Fashion</a>
+      <a href="#">NexaKart Logistics</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Help & Support</h3>
+      <a href="#">Customer Support</a>
+      <a href="#">Track Order</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Payment Issues</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Policies</h3>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Refund Policy</a>
+      <a href="#">Shipping Policy</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+      <p>📍 Pune, Maharashtra, India</p>
+      <p>📞 +91 9876543210</p>
+      <p>✉ support@nexakart.com</p>
+
+      <div class="social-icons">
+        <span>📘</span>
+        <span>📸</span>
+        <span>🐦</span>
+        <span>▶️</span>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="footer-bottom">© 2025 NexaKart. All Rights Reserved.</p>
+</footer>
+
+
+<script src="./book.js"></script>
+</body>
+</html>

@@ -41,89 +41,88 @@ let products = [
    image:"https://i.pinimg.com/736x/91/be/43/91be432b79edab066a5a491784c013a7.jpg"},
 
   {id:12, name:"Artificial Plant Set", category:"Plants", brand:"LeafyDecor", price:999, rating:4.2,
-   image:"https://i.pinimg.com/1200x/5b/57/e3/5b57e350157acf16d4a18769ab7675cc.jpg"}
+   image:"https://i.pinimg.com/1200x/5b/57/e3/5b57e350157acf16d4a18769ab7675cc.jpg"},
+   {id:3, name:"Wadrobe ", category:"Lighting", brand:"LightCraft", price:1299, rating:4.2,
+   image:"https://i.pinimg.com/736x/c6/c2/7c/c6c27c8cc581825df80df278837c5214.jpg"},
+
+  {id:4, name:"Sofa set", category:"Lighting", brand:"GlowNest", price:1599, rating:4.0,
+   image:"https://i.pinimg.com/1200x/2a/8a/27/2a8a27f388d4c580b5a15d0bbab22611.jpg"},
+   {id:3, name:"Bed", category:"Bed", brand:"LightCraft", price:1299, rating:4.2,
+   image:"https://i.pinimg.com/1200x/a9/9e/f3/a99ef308e2368458afa18be795216dfb.jpg"},
+
+  {id:4, name:"Marble swami samarth Idol", category:"Lighting", brand:"GlowNest", price:1599, rating:4.0,
+   image:"https://i.pinimg.com/736x/25/c9/a7/25c9a77d803721ef00f7d8b7f7027ea3.jpg"},
 ];
-
-// Wishlist & Cart
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
-let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
-
-const productsGrid = document.getElementById("productsGrid");
+// FILTER / SORT ELEMENTS
+const grid = document.getElementById("productsGrid");
 const categoryFilter = document.getElementById("categoryFilter");
 const brandFilter = document.getElementById("brandFilter");
 const priceFilter = document.getElementById("priceFilter");
 const sortSelect = document.getElementById("sortSelect");
 
-// Fill brand filter
+// GET BRANDS
 function populateBrands() {
-  let brands = ["All"];
-  products.forEach(p => {
-    if (!brands.includes(p.brand)) brands.push(p.brand);
+  let brands = [...new Set(products.map(p => p.brand))];
+  brandFilter.innerHTML = `<option value="all">All</option>`;
+  brands.forEach(b => brandFilter.innerHTML += `<option value="${b}">${b}</option>`);
+}
+
+// DISPLAY PRODUCT CARDS (WITH 3 BUTTONS)
+function displayProducts(list) {
+  grid.innerHTML = "";
+
+  list.forEach(p => {
+    grid.innerHTML += `
+      <div class="product-card">
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p class="brand">${p.brand}</p>
+        <p class="price">₹${p.price}</p>
+        <p class="rating">⭐ ${p.rating}</p>
+
+        <div class="btns">
+          <button class="cart-btn">🛒 Add to Cart</button>
+          <button class="wish-btn">❤️ Wishlist</button>
+          <button class="buy-btn">⚡ Buy Now</button>
+        </div>
+      </div>`;
   });
-  brandFilter.innerHTML = brands.map(b => `<option value="${b}">${b}</option>`).join("");
 }
 
-// Render products
-function renderProducts(list) {
-  productsGrid.innerHTML = list.map(p => `
-    <div class="product-card">
-      <img src="${p.image}" alt="${p.name}">
-      <h4>${p.name}</h4>
-      <p>₹ ${p.price}</p>
-      <button onclick="addWishlist(${p.id})">❤️ Wishlist</button>
-      <button onclick="addCart(${p.id})">🛒 Add to Cart</button>
-    </div>
-  `).join("");
-}
-
-// Add to cart
-function addCart(id){
-  const product = products.find(p=>p.id===id);
-  const exists = cart.find(p=>p.id===id);
-
-  if(exists){
-    exists.qty += 1;
-  }else{
-    cart.push({...product, qty:1});
-  }
-  localStorage.setItem("cart", JSON.stringify(cart));
-}
-
-// Add to wishlist
-function addWishlist(id){
-  const product = products.find(p=>p.id===id);
-  if(!wishlist.find(p=>p.id===id)) wishlist.push(product);
-  localStorage.setItem("wishlist", JSON.stringify(wishlist));
-  alert(product.name + " added to Wishlist!");
-}
-
-// Filter Logic
-function filterProducts(){
+// FILTER + SORT FUNCTION
+function applyFilterSort() {
   let list = [...products];
 
-  const ct = categoryFilter.value;
-  const br = brandFilter.value;
-  const pr = priceFilter.value;
+  // category filter
+  if (categoryFilter.value !== "all")
+    list = list.filter(p => p.category === categoryFilter.value);
 
-  if(ct !== "all") list = list.filter(p=>p.category===ct);
-  if(br !== "All") list = list.filter(p=>p.brand===br);
+  // brand filter
+  if (brandFilter.value !== "all")
+    list = list.filter(p => p.brand === brandFilter.value);
 
-  if(pr !== "all"){
-    let [min,max] = pr.split("-").map(Number);
-    list = list.filter(p=>p.price >= min && p.price <= max);
+  // price filter
+  const val = priceFilter.value;
+  if (val !== "all") {
+    const [min, max] = val.split("-").map(Number);
+    list = list.filter(p => p.price >= min && p.price <= max);
   }
 
-  if(sortSelect.value === "low") list.sort((a,b)=>a.price-b.price);
-  if(sortSelect.value === "high") list.sort((a,b)=>b.price-a.price);
-  if(sortSelect.value === "rating") list.sort((a,b)=>b.rating-a.rating);
+  // sort
+  if (sortSelect.value === "low") list.sort((a,b)=>a.price-b.price);
+  if (sortSelect.value === "high") list.sort((a,b)=>b.price-a.price);
+  if (sortSelect.value === "rating") list.sort((a,b)=>b.rating-a.rating);
 
-  renderProducts(list);
+  displayProducts(list);
 }
 
-categoryFilter.addEventListener("change", filterProducts);
-brandFilter.addEventListener("change", filterProducts);
-priceFilter.addEventListener("change", filterProducts);
-sortSelect.addEventListener("change", filterProducts);
+// EVENT LISTENERS
+categoryFilter.onchange = applyFilterSort;
+brandFilter.onchange = applyFilterSort;
+priceFilter.onchange = applyFilterSort;
+sortSelect.onchange = applyFilterSort;
 
+// INIT
 populateBrands();
-renderProducts(products);
+applyFilterSort();
+
