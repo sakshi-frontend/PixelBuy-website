@@ -11,8 +11,6 @@
 <header class="navbar">
   <div class="logo">
     <h1 class="neon-title">NexaKart</h1>
-
-    
   </div>
 
   <div class="search">
@@ -24,21 +22,24 @@
     <a href="./index.html">Home</a>
     <a href="./product.html">Products</a>
     <a href="./about.html">About</a>
-    <a href="./contact.html">Contact</a>
+    <a href="./contact.html" >Contact</a>
   </div>
 
   <div class="icons">
-    <span>❤️ Wishlist </span>
-    <span>🛒 <a href="./cart.html"></a>Cart </span>
-    <span>👤 <a href="./login.html"></a>Login</span>
+   <a href="wishlist.html" class="wishlist-link">
+      ❤️ Wishlist <span id="wishlistCount">0</span>
+    </a>
+    <a href="./cart.html">🛒 Cart <b id="cart-count">0</b></a>
+</span>
+    <span>👤 Login</span>
   </div>
 </header>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
-    <h2>"Fashion is my therapy."</h2>
-    <p>Elegance is when the inside is as beautiful as the outside</p>
+    <h2>Electronics — Deals & Latest Gadgets</h2>
+    <p>Shop the best electronics — phones, laptops, TVs, audio, smartwatches & accessories.</p>
   </div>
 </section>
 
@@ -49,12 +50,12 @@
       Category
       <select id="categoryFilter">
         <option value="all">All</option>
-        <option value="Kurta">Kurta</option>
-        <option value="Party Wear">Party Wear</option>
-        <option value="Sadi">Sadi</option>
-        <option value="Kurti">Kurti</option>
-        <option value="T-shirt">T-Shirt</option>
-        <option value="Shirt">Shirt</option>
+        <option value="Phones">Phones</option>
+        <option value="Laptops">Laptops</option>
+        <option value="TV">TV</option>
+        <option value="Audio">Audio</option>
+        <option value="Smartwatch">Smartwatch</option>
+        <option value="Accessories">Accessories</option>
       </select>
     </label>
 

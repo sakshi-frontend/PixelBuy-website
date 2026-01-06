@@ -94,8 +94,16 @@ header {
   margin-right: 26px;
   transition: 0.3s;
 }
+.icons a{
+  color: #fff;
+  text-decoration: none;
+}
 
-.icons span:hover {
+.icons span :hover {
+  color: #ffeb3b;
+  transform: scale(1.1);
+}
+.icons span a :hover {
   color: #ffeb3b;
   transform: scale(1.1);
 }

@@ -2,18 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Wishlist | NexaKart</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Wishlist — NexaKart</title>
   <link rel="stylesheet" href="./wishlist.css">
 </head>
-
 <body>
 <!-- Header -->
 <header class="navbar">
   <div class="logo">
     <h1 class="neon-title">NexaKart</h1>
-
-    
   </div>
 
   <div class="search">
@@ -22,19 +19,96 @@
   </div>
 
   <div class="container">
-    <a href="./index.html" class="active ">Home</a>
+    <a href="./index.html">Home</a>
     <a href="./product.html">Products</a>
     <a href="./about.html">About</a>
     <a href="./contact.html">Contact</a>
   </div>
 
-  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+  <div class="icons">
+    <a href="wishlist.html" class="wishlist-link active">
+      ❤️ Wishlist <span id="wishlistCount">0</span>
+    </a>
+    <a href="./cart.html">🛒 Cart <b id="cart-count">0</b></a>
+    <span>👤 Login</span>
+  </div>
 </header>
 
-<h2>Your Wishlist ❤️</h2>
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-inner">
+    <h2>My Wishlist ❤️</h2>
+    <p>Your favorite products saved for later</p>
+  </div>
+</section>
 
-<div id="wishlist-items" class="wishlist-container"></div>
+<!-- WISHLIST CONTENT -->
+<main class="wishlist-main">
+  <div class="wishlist-container">
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">💔</div>
+      <h3>Your wishlist is empty</h3>
+      <p>Add products you love to your wishlist!</p>
+      <a href="./electronic.html" class="btn-shop">Continue Shopping</a>
+    </div>
 
+    <!-- Wishlist Items Grid -->
+    <div id="wishlistGrid" class="wishlist-grid"></div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>About NexaKart</h3>
+      <p>Your trusted e-commerce marketplace for all lifestyle products.</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Group of Company</h3>
+      <a href="#">NexaKart Global</a>
+      <a href="#">NexaKart Tech</a>
+      <a href="#">NexaKart Fashion</a>
+      <a href="#">NexaKart Logistics</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Help & Support</h3>
+      <a href="#">Customer Support</a>
+      <a href="#">Track Order</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Payment Issues</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Policies</h3>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Refund Policy</a>
+      <a href="#">Shipping Policy</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+      <p>📍 Pune, Maharashtra, India</p>
+      <p>📞 +91 9876543210</p>
+      <p>✉ support@nexakart.com</p>
+
+      <div class="social-icons">
+        <span>📘</span>
+        <span>📸</span>
+        <span>🐦</span>
+        <span>▶️</span>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="footer-bottom">© 2025 NexaKart. All Rights Reserved.</p>
+</footer>
 
 <script src="./wishlist.js"></script>
 </body>

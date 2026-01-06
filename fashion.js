@@ -1,7 +1,6 @@
 // Products data
 let products = [
-  // Phones
-  {id:1, name:"Short Kurti", category:"Top",  price:79999, rating:4.5, image:"https://i.pinimg.com/1200x/5d/70/7f/5d707fd6735cf211bb7fcae37ea11e7c.jpg"},
+   {id:1, name:"Short Kurti", category:"Top",  price:79999, rating:4.5, image:"https://i.pinimg.com/1200x/5d/70/7f/5d707fd6735cf211bb7fcae37ea11e7c.jpg"},
   {id:2, name:"Line Shirt", category:"Shirt",  price:69999, rating:4.3, image:"https://i.pinimg.com/736x/9f/d5/45/9fd545ea96d7e35e6dad4f156c4ee77d.jpg"},
   {id:3, name:"Brown Tshirt", category:"T-shirt", price:59999, rating:4.4, image:"https://i.pinimg.com/1200x/96/10/e7/9610e708e0d1506cddd1804b563b3222.jpg"},
   {id:4, name:"T-shirt Cotton", category:"T-shirt",  price:39999, rating:4.0, image:"https://i.pinimg.com/1200x/7a/4b/42/7a4b42d4b8326b76d1288b2743099ab3.jpg"},
@@ -37,75 +36,141 @@ let products = [
   {id:12, name:"Anarkali Dress", category:"Dress", brand:"Shanaya", price:75000, rating:4.5, image:"https://i.pinimg.com/1200x/6f/86/fb/6f86fbdd2ac17aaeb75cee0f035b353f.jpg", size:"S,M,XL,L,XXL\"", Color: "White"},
 ];
 
-// FILTER / SORT ELEMENTS
-const grid = document.getElementById("productsGrid");
-const categoryFilter = document.getElementById("categoryFilter");
-const brandFilter = document.getElementById("brandFilter");
-const priceFilter = document.getElementById("priceFilter");
-const sortSelect = document.getElementById("sortSelect");
-
 // GET BRANDS
 function populateBrands() {
   let brands = [...new Set(products.map(p => p.brand))];
-  brandFilter.innerHTML = `<option value="all">All</option>`;
-  brands.forEach(b => brandFilter.innerHTML += `<option value="${b}">${b}</option>`);
+  document.getElementById("brandFilter").innerHTML = `<option value="all">All</option>`;
+  brands.forEach(b => {
+    document.getElementById("brandFilter").innerHTML += `<option value="${b}">${b}</option>`;
+  });
 }
 
-// DISPLAY PRODUCT CARDS (WITH 3 BUTTONS)
+// DISPLAY PRODUCTS
 function displayProducts(list) {
-  grid.innerHTML = "";
-
+  let html = "";
+  
   list.forEach(p => {
-    grid.innerHTML += `
+    html += `
       <div class="product-card">
         <img src="${p.image}" alt="${p.name}">
         <h3>${p.name}</h3>
         <p class="brand">${p.brand}</p>
         <p class="price">₹${p.price}</p>
         <p class="rating">⭐ ${p.rating}</p>
-
         <div class="btns">
-          <button class="cart-btn">🛒 Add to Cart</button>
-          <button class="wish-btn">❤️ Wishlist</button>
-          <button class="buy-btn">⚡ Buy Now</button>
+          <button onclick="addToCart('${p.name}', ${p.price}, '${p.image}')">🛒 Add to Cart</button>
+          <button onclick="addToWishlist(${p.id}, '${p.name}', ${p.price}, '${p.image}', '${p.brand}', ${p.rating})">❤️ Wishlist</button>
+          <button onclick="buyNow(${p.id})">⚡ Buy Now</button>
         </div>
       </div>`;
   });
+  
+  document.getElementById("productsGrid").innerHTML = html;
 }
 
-// FILTER + SORT FUNCTION
+// FILTER + SORT
 function applyFilterSort() {
   let list = [...products];
-
-  // category filter
-  if (categoryFilter.value !== "all")
-    list = list.filter(p => p.category === categoryFilter.value);
-
-  // brand filter
-  if (brandFilter.value !== "all")
-    list = list.filter(p => p.brand === brandFilter.value);
-
-  // price filter
-  const val = priceFilter.value;
-  if (val !== "all") {
-    const [min, max] = val.split("-").map(Number);
+  
+  let cat = document.getElementById("categoryFilter").value;
+  if (cat !== "all") list = list.filter(p => p.category === cat);
+  
+  let br = document.getElementById("brandFilter").value;
+  if (br !== "all") list = list.filter(p => p.brand === br);
+  
+  let pr = document.getElementById("priceFilter").value;
+  if (pr !== "all") {
+    let [min, max] = pr.split("-").map(Number);
     list = list.filter(p => p.price >= min && p.price <= max);
   }
-
-  // sort
-  if (sortSelect.value === "low") list.sort((a,b)=>a.price-b.price);
-  if (sortSelect.value === "high") list.sort((a,b)=>b.price-a.price);
-  if (sortSelect.value === "rating") list.sort((a,b)=>b.rating-a.rating);
-
+  
+  let sort = document.getElementById("sortSelect").value;
+  if (sort === "low") list.sort((a,b) => a.price - b.price);
+  if (sort === "high") list.sort((a,b) => b.price - a.price);
+  if (sort === "rating") list.sort((a,b) => b.rating - a.rating);
+  
   displayProducts(list);
 }
 
-// EVENT LISTENERS
-categoryFilter.onchange = applyFilterSort;
-brandFilter.onchange = applyFilterSort;
-priceFilter.onchange = applyFilterSort;
-sortSelect.onchange = applyFilterSort;
+// CART FUNCTIONS
+function getCart() {
+  return JSON.parse(localStorage.getItem("cart")) || [];
+}
+
+function saveCart(cart) {
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartCount();
+}
+
+function addToCart(name, price, image) {
+  let cart = getCart();
+  let existing = cart.find(item => item.name === name);
+  
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ name, price, image, qty: 1 });
+  }
+  
+  saveCart(cart);
+  alert("Added to cart!");
+}
+
+function updateCartCount() {
+  let cart = getCart();
+  let total = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById("cart-count").textContent = total;
+}
+
+// WISHLIST FUNCTIONS
+function getWishlist() {
+  return JSON.parse(localStorage.getItem("wishlist")) || [];
+}
+
+function saveWishlist(wishlist) {
+  localStorage.setItem("wishlist", JSON.stringify(wishlist));
+  updateWishlistCount();
+}
+
+function addToWishlist(id, name, price, image, brand, rating) {
+  let wishlist = getWishlist();
+  
+  // Convert id to string for comparison
+  let productId = String(id);
+  let exists = wishlist.find(item => String(item.id) === productId);
+  
+  if (exists) {
+    alert("Already in wishlist!");
+  } else {
+    wishlist.push({ 
+      id: productId, 
+      name: name, 
+      price: price, 
+      image: image, 
+      brand: brand, 
+      rating: rating 
+    });
+    saveWishlist(wishlist);
+    alert("Added to wishlist!");
+  }
+}
+
+function updateWishlistCount() {
+  let wishlist = getWishlist();
+  document.getElementById("wishlistCount").textContent = wishlist.length;
+}
+
+function buyNow(id) {
+  alert("Proceeding to checkout for product ID: " + id);
+}
 
 // INIT
+document.getElementById("categoryFilter").onchange = applyFilterSort;
+document.getElementById("brandFilter").onchange = applyFilterSort;
+document.getElementById("priceFilter").onchange = applyFilterSort;
+document.getElementById("sortSelect").onchange = applyFilterSort;
+
 populateBrands();
 applyFilterSort();
+updateCartCount();
+updateWishlistCount();

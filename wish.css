@@ -94,8 +94,11 @@ header {
   margin-right: 26px;
   transition: 0.3s;
 }
-
-.icons span:hover {
+.icons a{
+  color: #fff;
+  text-decoration: none;
+}
+.icons span a:hover {
   color: #ffeb3b;
   transform: scale(1.1);
 }
@@ -304,24 +307,7 @@ header {
   cursor: pointer;
 }
 
-.heart {
-  font-size: 28px;
-  color: #6441A5;
-  transition: 0.2s;
-}
 
-.heart.active {
-  color: red;
-  transform: scale(1.2);
-}
-
-#wishlist-count {
-  background: red;
-  color: white;
-  padding: 2px 6px;
-  border-radius: 50%;
-  margin-left: 5px;
-}
 
 /* Footer */
 .footer {

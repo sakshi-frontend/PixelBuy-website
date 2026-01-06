@@ -11,8 +11,6 @@
 <header class="navbar">
   <div class="logo">
     <h1 class="neon-title">NexaKart</h1>
-
-    
   </div>
 
   <div class="search">
@@ -24,71 +22,59 @@
     <a href="./index.html">Home</a>
     <a href="./product.html">Products</a>
     <a href="./about.html">About</a>
-    <a href="./contact.html">Contact</a>
+    <a href="./contact.html" >Contact</a>
   </div>
 
   <div class="icons">
-    <span>❤️ Wishlist </span>
-    <span>🛒 <a href="./cart.html"></a>Cart </span>
-    <span>👤 <a href="./login.html"></a>Login</span>
+   <a href="wishlist.html" class="wishlist-link">
+      ❤️ Wishlist <span id="wishlistCount">0</span>
+    </a>
+
+    <a href="./cart.html">🛒 Cart <b id="cart-count">0</b></a>
+</span>
+    <span>👤 Login</span>
   </div>
 </header>
 
 <!-- HERO -->
- <section class="hero">
-    <h2>Books — Stories, Novels & Comics</h2>
-    <p class="sub">Kids • Picture Books • Novels • YA • Fantasy • Mystery • Comics</p>
-  </section>
+<section class="hero">
+  <div class="hero-inner">
+    <h2>Electronics — Deals & Latest Gadgets</h2>
+    <p>Shop the best electronics — phones, laptops, TVs, audio, smartwatches & accessories.</p>
+  </div>
+</section>
 
 <!-- FILTERS & SORT -->
 <section class="controls">
   <div class="filters">
     <label>
       Category
-       <select id="categoryFilter">
-         <option>All</option>
-      <option>Snacks</option>
-      <option>Beverages</option>
-      <option>Dairy</option>
-      <option>Fruits</option>
-      <option>Vegetables</option>
-      <option>Bakery</option>
-      <option>Frozen</option>
-      <option>Instant</option>
+      <select id="categoryFilter">
+        <option value="all">All</option>
+        <option value="Phones">Phones</option>
+        <option value="Laptops">Laptops</option>
+        <option value="TV">TV</option>
+        <option value="Audio">Audio</option>
+        <option value="Smartwatch">Smartwatch</option>
+        <option value="Accessories">Accessories</option>
       </select>
+    </label>
 
     <label>
       Brand
       <select id="brandFilter">
         <option value="all">All</option>
-         <option>All</option>
-      <option>Lays</option>
-      <option>Kurkure</option>
-      <option>Bingo</option>
-      <option>Coca Cola</option>
-      <option>Pepsi</option>
-      <option>Frooti</option>
-      <option>Amul</option>
-      <option>Mother Dairy</option>
-      <option>Fresh Farm</option>
-      <option>Green Fresh</option>
-      <option>Britannia</option>
-      <option>Fresh Bakers</option>
-      <option>McCain</option>
-      <option>Safal</option>
-      <option>Maggi</option>
-      <option>Yippee</option>
       </select>
     </label>
 
     <label>
       Price
-       Price
       <select id="priceFilter">
-         <option value="All">All</option>
-      <option value="low">Under ₹50</option>
-      <option value="mid">₹51 - ₹100</option>
-      <option value="high">Above ₹100</option>
+        <option value="all">All</option>
+        <option value="0-5000">Under ₹5,000</option>
+        <option value="5000-15000">₹5,000 - ₹15,000</option>
+        <option value="15000-50000">₹15,000 - ₹50,000</option>
+        <option value="50000-9999999">Above ₹50,000</option>
       </select>
     </label>
   </div>
