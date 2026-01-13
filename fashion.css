@@ -4,7 +4,9 @@
   box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
-
+body{
+ background: #1C2230;
+}
 /* HEADER */
 header {
   width: 100%;
@@ -20,17 +22,12 @@ header {
   z-index: 1000;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 }
-
-.logo {
-  font-size: 22px;
-  font-weight: 700;
-}
-
-.neon-title {
-  font-size: 32px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  color: #d6b8ff;
+.logo-img {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+  transition: all 0.3s ease;
+  
 }
 
 /* SEARCH */
@@ -99,30 +96,27 @@ header {
   text-decoration: none;
 }
 
-.icons span :hover {
+.icons span:hover {
   color: #ffeb3b;
   transform: scale(1.1);
 }
-.icons span a :hover {
-  color: #ffeb3b;
-  transform: scale(1.1);
-}
+
 /* HERO */
 .hero {
-  background: #f4f4f4;
+  background-color: #2a0845;
   padding: 60px 20px 20px;
   text-align: center;
   margin-top: 100px;
 }
 
 .hero h2 {
-  color: #2a0845;
+  color:white;
   font-size: 28px;
   margin-bottom: 10px;
 }
 
 .hero p {
-  color: #333;
+  color: #9c9898;
 }
 
 /* FILTERS & SORT */
@@ -130,15 +124,17 @@ header {
   display: flex;
   justify-content: space-between;
   padding: 15px 20px;
-  background: #fff;
+  background: #1C2230;
   flex-wrap: wrap;
   gap: 50px;
 }
-
+label{
+  color: white;
+}
 .controls select {
   padding: 6px;
   border-radius: 5px;
-  border: 1px solid #ccc;
+  border: 1px solid #030303;
 }
 
 /* PRODUCTS GRID */
@@ -150,7 +146,7 @@ header {
 }
 
 .product-card {
-  background: #fff;
+  background-color: #2a0845;
   padding: 12px;
   border-radius: 8px;
   box-shadow: 0 3px 8px rgba(0,0,0,0.1);
@@ -167,14 +163,17 @@ header {
   height: 160px;
   object-fit: contain;
 }
-
+.product-card h3{
+  color: white;
+}
 .product-card h4 {
   font-size: 16px;
   margin: 10px 0;
+  color: white;
 }
 
 .product-card p {
-  color: #333;
+  color: #b1aeae;
 }
 
 .product-card button {
@@ -218,7 +217,13 @@ header {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 40px;
 }
-
+.logo-img {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+  transition: all 0.3s ease;
+  
+}
 .footer-col h3 {
   margin-bottom: 12px;
 }

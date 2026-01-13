@@ -6,10 +6,11 @@
    font-family: Arial, sans-serif;
 }
 
-body {
-  background: #fafafa;
+
+  body{
+ background: #1C2230;
   padding: 40px;
-}
+  }
 /* HEADER */
 header {
   width: 100%;
@@ -26,16 +27,12 @@ header {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 }
 
-.logo {
-  font-size: 22px;
-  font-weight: 700;
-}
-
-.neon-title {
-  font-size: 32px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  color: #d6b8ff;
+.logo-img {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+  transition: all 0.3s ease;
+  
 }
 
 /* SEARCH */
@@ -115,7 +112,8 @@ header {
   margin-top: 200px;
   margin-bottom: 40px;
 
-  background: white;
+  background-color: #2a0845;
+  color: white;
   padding: 25px 40px;
   width: fit-content;
   margin-left: auto;
@@ -137,7 +135,7 @@ header {
 
 /* CATEGORY CARD */
 .category-card {
-  background: #fff;
+  background-color: #2a0845;
   border-radius: 12px;
   padding: 15px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.08);
@@ -164,19 +162,19 @@ header {
 .category-card h2 {
   margin: 12px 0 5px;
   font-size: 22px;
-  color: #333;
+  color: white;
 }
 
 .category-card p {
   font-size: 15px;
-  color: #666;
+  color: #d4d0d0;
   margin-bottom: 10px;
 }
 
 /* RATING */
 .rating {
   margin: 8px 0 14px;
-  color: #555;
+  color: #bab5b5;
   font-size: 14px;
 }
 
@@ -224,6 +222,13 @@ header {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 40px;
+}
+.logo-img {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+  transition: all 0.3s ease;
+  
 }
 
 .footer-col h3 {

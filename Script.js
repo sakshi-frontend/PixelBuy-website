@@ -1,3 +1,20 @@
+function searchProducts() {
+  const input = document.getElementById("searchInput").value.toLowerCase();
+  const products = document.querySelectorAll(".product-card");
+
+  products.forEach(product => {
+    const title = product.querySelector("h3").innerText.toLowerCase();
+    if (title.includes(input)) {
+      product.style.display = "block";
+    } else {
+      product.style.display = "none";
+    }
+  });
+}
+
+/* Live search while typing */
+document.getElementById("searchInput").addEventListener("keyup", searchProducts);
+
 /* ===================== CAROUSEL ===================== */
 let index = 0;
 const slides = document.querySelectorAll(".slide");
